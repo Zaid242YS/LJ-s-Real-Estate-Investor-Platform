@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EquiFund | Ethical Real Estate Investing</title>
+  <meta name="description" content="Accessible real estate investing with ethical and Shariah-compliant options, transparent fees, and clear risk disclosures. Start from $10."/>
+  <style>
+    :root{
+      /* Color palette (kept consistent + high contrast) */
+      --primary-blue:#2A5C8A;
+      --secondary-teal:#4A9B9C;
+      --accent-coral:#E07A5F;
+      --neutral-light:#F4F1DE;
+      --neutral-dark:#1B2230;   /* darker for contrast */
+      --card-bg:#FFFFFF;
+
+      --shariah-green:#2E8B57;
+      --traditional-blue:#4169E1;
+
+      --success-green:#2E7D32;
+      --warning-amber:#9A5B00;  /* darker for contrast */
+      --error-red:#B71C1C;
+
+      --border: rgba(27,34,48,.12);
+      --shadow: 0 10px 24px rgba(27,34,48,.08);
+      --shadow-soft: 0 6px 14px rgba(27,34,48,.06);
+
+      --radius: 14px;
+      --radius-sm: 10px;
+
+      --focus: 3px solid #111827; /* visible focus ring */
+      --font: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+
+      --maxw: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      background: var(--neutral-light);
+      color: var(--neutral-dark);
+      line-height:1.45;
+    }
+
+    /* Skip link */
+    .skip-link{
+      position:absolute;
+      left:-999px;
+      top:10px;
+      background:#111827;
+      color:#fff;
+      padding:.6rem .9rem;
+      border-radius:.5rem;
+      z-index:999;
+    }
+    .skip-link:focus{ left:10px; outline:var(--focus); }
+
+    /* Layout */
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .header-inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 220px;
+    }
+    .logo{
+      width:34px;height:34px;border-radius:10px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+      display:grid;place-items:center;
+      box-shadow: var(--shadow-soft);
+    }
+    .brand-title{
+      display:flex;
+      flex-direction:column;
+      line-height:1.15;
+    }
+    .brand-title strong{ font-size:1.05rem; letter-spacing:.2px; }
+    .brand-title span{ font-size:.78rem; color: rgba(27,34,48,.72); }
+
+    .top-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(27,34,48,.03);
+      font-size:.9rem;
+    }
+    .pill strong{ font-weight:700; }
+    .icon{
+      width:18px;height:18px;display:inline-block;
+      vertical-align:middle;
+      color: currentColor;
+    }
+
+    main{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding: 18px 16px 26px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+    }
+
+    @media (max-width: 980px){
+      main{ grid-template-columns: 1fr; }
+      .brand{ min-width: 0; }
+    }
+
+    /* Cards / sections */
+    .card{
+      background: var(--card-bg);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+    .card-h{
+      padding: 16px 16px 10px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .card-b{
+      padding: 16px;
+    }
+
+    h1,h2,h3{ margin:0; }
+    .h-title{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .h-title h1{ font-size:1.25rem; }
+    .h-title p{
+      margin:0;
+      font-size:.92rem;
+      color: rgba(27,34,48,.74);
+      max-width: 52ch;
+    }
+
+    /* Buttons */
+    button, select, input{
+      font:inherit;
+    }
+
+    button{
+      cursor:pointer;
+    }
+    button:focus, select:focus, input:focus, a:focus, summary:focus{
+      outline: var(--focus);
+      outline-offset: 2px;
+    }
+    button:focus:not(:focus-visible),
+    select:focus:not(:focus-visible),
+    input:focus:not(:focus-visible),
+    a:focus:not(:focus-visible),
+    summary:focus:not(:focus-visible){
+      outline: none;
+    }
+
+    .btn{
+      border:1px solid var(--border);
+      background:#fff;
+      color: var(--neutral-dark);
+      padding: 10px 12px;
+      border-radius: 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      box-shadow: 0 1px 0 rgba(27,34,48,.03);
+      transition: transform .12s ease, filter .12s ease, background .12s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0); filter: brightness(.98); }
+
+    .btn-primary{
+      background: var(--primary-blue);
+      color:#fff;
+      border-color: rgba(0,0,0,.06);
+    }
+    .btn-primary:hover{ filter: brightness(1.06); }
+
+    .btn-shariah{
+      background: var(--shariah-green);
+      color:#fff;
+      border-color: rgba(0,0,0,.06);
+    }
+    .btn-muted{
+      background: rgba(244,241,222,.55);
+      border-color: rgba(27,34,48,.14);
+    }
+
+    .btn-ghost{
+      background: transparent;
+      border: 1px dashed rgba(27,34,48,.24);
+    }
+
+    /* Mode selector */
+    .modes{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .mode-btn{
+      min-width: 160px;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+    }
+    .mode-btn[aria-pressed="true"]{
+      background: var(--primary-blue);
+      color:#fff;
+      border-color: rgba(0,0,0,.06);
+    }
+    .mode-btn[data-mode="shariah"][aria-pressed="true"]{
+      background: var(--shariah-green);
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 4px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(244,241,222,.7);
+      font-size:.8rem;
+      color: rgba(27,34,48,.82);
+      white-space:nowrap;
+    }
+    .badge.ok{
+      border-color: rgba(46,139,87,.35);
+      background: rgba(46,139,87,.12);
+      color: #145A32;
+    }
+    .badge.warn{
+      border-color: rgba(154,91,0,.35);
+      background: rgba(154,91,0,.12);
+      color: #5A3300;
+    }
+    .badge.info{
+      border-color: rgba(42,92,138,.35);
+      background: rgba(42,92,138,.10);
+      color: #1A3D5A;
+    }
+
+    /* Metrics */
+    .metrics{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top: 12px;
+    }
+    @media (max-width:720px){
+      .metrics{ grid-template-columns: 1fr; }
+      .mode-btn{ min-width: 0; flex:1; }
+    }
+    .metric{
+      padding: 14px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background:#fff;
+      box-shadow: 0 1px 0 rgba(27,34,48,.03);
+      border-top: 4px solid var(--secondary-teal);
+    }
+    .metric h3{
+      font-size:.78rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color: rgba(27,34,48,.7);
+      margin-bottom: 6px;
+    }
+    .metric .big{
+      font-size:1.6rem;
+      font-weight:800;
+    }
+    .metric .sub{
+      margin-top: 4px;
+      font-size:.92rem;
+      color: rgba(27,34,48,.78);
+      display:flex;
+      align-items:center;
+      gap:6px;
+      flex-wrap:wrap;
+    }
+    .metric .delta{
+      font-weight:700;
+      color: var(--success-green);
+    }
+    .metric.shariah-only{
+      border-top-color: var(--shariah-green);
+    }
+
+    /* Filters */
+    .filters{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top: 12px;
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width: 220px;
+    }
+    .field label{
+      font-size:.9rem;
+      font-weight:700;
+      color: rgba(27,34,48,.86);
+    }
+    select, input[type="number"]{
+      padding: 10px 12px;
+      border-radius: 12px;
+      border:1px solid var(--border);
+      background:#fff;
+      color: var(--neutral-dark);
+      box-shadow: 0 1px 0 rgba(27,34,48,.03);
+    }
+
+    /* Listings */
+    .listings{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 720px){
+      .listings{ grid-template-columns: 1fr; }
+    }
+
+    .project{
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      border-radius: var(--radius);
+      border:1px solid var(--border);
+      background:#fff;
+      box-shadow: var(--shadow-soft);
+      min-height: 340px;
+    }
+    .project[data-ethical="shariah"]{ border-left:4px solid var(--shariah-green); }
+    .project[data-ethical="traditional"]{ border-left:4px solid var(--traditional-blue); }
+
+    .p-media{
+      height: 130px;
+      position:relative;
+      background: linear-gradient(135deg, rgba(42,92,138,.16), rgba(74,155,156,.18));
+      display:block;
+    }
+    .p-media img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+    }
+    .p-tag{
+      position:absolute;
+      top:10px; left:10px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 6px 10px;
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:800;
+      letter-spacing:.02em;
+      background: rgba(255,255,255,.92);
+      border:1px solid rgba(27,34,48,.12);
+      color: #1A3D5A;
+    }
+    .p-tag.shariah{
+      background: rgba(46,139,87,.92);
+      border-color: rgba(0,0,0,.06);
+      color:#fff;
+    }
+
+    .p-body{
+      padding: 14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+    .p-body h3{ font-size:1.05rem; }
+    .p-body .loc{
+      margin-top:-6px;
+      color: rgba(27,34,48,.72);
+      font-size:.92rem;
+    }
+    .p-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:8px;
+      margin-top: 4px;
+    }
+    .p-k{
+      border:1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(244,241,222,.35);
+    }
+    .p-k span{
+      display:block;
+      font-size:.74rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color: rgba(27,34,48,.68);
+      margin-bottom: 4px;
+    }
+    .p-k strong{
+      font-size:.95rem;
+    }
+    .p-k strong.coral{ color: var(--accent-coral); }
+    .p-k strong.green{ color: var(--shariah-green); }
+
+    .p-note{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(46,139,87,.20);
+      background: rgba(46,139,87,.08);
+      color: #0F3E25;
+      font-size:.9rem;
+    }
+    .p-note small{
+      display:block;
+      color: rgba(15,62,37,.88);
+      line-height:1.35;
+    }
+
+    /* Progress */
+    .progress-row{
+      margin-top:auto;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .progress-meta{
+      display:flex;
+      justify-content:space-between;
+      font-size:.86rem;
+      color: rgba(27,34,48,.78);
+    }
+    progress{
+      width:100%;
+      height: 10px;
+      border-radius:999px;
+      appearance:none;
+      -webkit-appearance:none;
+      overflow:hidden;
+      border:1px solid var(--border);
+      background:#f2f2f2;
+    }
+    progress::-webkit-progress-bar{ background:#f2f2f2; }
+    progress::-webkit-progress-value{
+      background: linear-gradient(135deg, var(--primary-blue), var(--secondary-teal));
+    }
+    .project[data-ethical="shariah"] progress::-webkit-progress-value{
+      background: var(--shariah-green);
+    }
+
+    /* Disclosure */
+    .disclosure{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .disclosure p{
+      margin:0;
+      color: rgba(27,34,48,.80);
+      font-size:.95rem;
+    }
+    details{
+      border:1px solid var(--border);
+      border-radius: 14px;
+      background:#fff;
+      box-shadow: 0 1px 0 rgba(27,34,48,.03);
+      overflow:hidden;
+    }
+    summary{
+      padding: 12px 14px;
+      font-weight:800;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      cursor:pointer;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    details .inner{
+      padding: 0 14px 14px;
+      color: rgba(27,34,48,.80);
+      font-size:.95rem;
+    }
+    .risk-list{
+      margin: 10px 0 0 18px;
+    }
+    .risk-list li{ margin: 6px 0; }
+
+    /* Tooltip */
+    .tip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .tip-btn{
+      width:28px;height:28px;border-radius:999px;
+      display:grid;place-items:center;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    .tooltip{
+      position:relative;
+      display:inline-block;
+    }
+    .tooltip-panel{
+      position:absolute;
+      left:0;
+      top: calc(100% + 8px);
+      min-width: 260px;
+      max-width: 320px;
+      background:#111827;
+      color:#fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size:.9rem;
+      line-height:1.35;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      display:none;
+    }
+    .tooltip-panel[aria-hidden="false"]{ display:block; }
+    .tooltip-panel::before{
+      content:"";
+      position:absolute;
+      top:-6px; left: 12px;
+      width:0;height:0;
+      border-left:6px solid transparent;
+      border-right:6px solid transparent;
+      border-bottom:6px solid #111827;
+    }
+
+    /* Modal */
+    .backdrop{
+      position:fixed;
+      inset:0;
+      background: rgba(17,24,39,.52);
+      display:none;
+      z-index:200;
+      padding: 18px;
+    }
+    .backdrop[aria-hidden="false"]{ display:flex; }
+    .modal{
+      margin:auto;
+      width:min(720px, 100%);
+      background:#fff;
+      border-radius: 18px;
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modal-h{
+      padding: 14px 16px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .modal-h h2{ font-size:1.15rem; }
+    .modal-h p{ margin:4px 0 0; color: rgba(27,34,48,.76); font-size:.92rem; }
+    .modal-b{
+      padding: 16px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 720px){
+      .grid2{ grid-template-columns: 1fr; }
+    }
+
+    .calc{
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(244,241,222,.32);
+    }
+    .calc h3{ font-size:.95rem; margin-bottom: 8px; }
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding: 7px 0;
+      border-bottom:1px dashed rgba(27,34,48,.16);
+    }
+    .row:last-child{ border-bottom:none; }
+    .row strong{ font-weight:900; }
+    .row .pos{ color: var(--success-green); font-weight:800; }
+    .row .neg{ color: var(--error-red); font-weight:800; }
+
+    .modal-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      padding: 14px 16px;
+      border-top:1px solid var(--border);
+      background: rgba(244,241,222,.28);
+    }
+
+    /* Small helper text */
+    .muted{ color: rgba(27,34,48,.74); }
+    .sr-only{
+      position:absolute!important;
+      width:1px;height:1px;
+      padding:0;margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;border:0;
+    }
+
+    /* Footer */
+    footer{
+      max-width:var(--maxw);
+      margin: 0 auto 26px;
+      padding: 0 16px;
+      color: rgba(27,34,48,.70);
+      font-size:.9rem;
+    }
+    footer a{ color: var(--primary-blue); text-decoration:none; }
+    footer a:hover{ text-decoration:underline; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header>
+    <div class="header-inner" role="banner">
+      <div class="brand" aria-label="EquiFund home">
+        <div class="logo" aria-hidden="true">
+          <!-- Inline SVG icon (compressed, no external deps) -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 19.5v-9Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9.5 21v-7h5v7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <strong>EquiFund</strong>
+          <span>Ethical real estate investing • from $10</span>
+        </div>
+      </div>
+
+      <div class="top-actions" aria-label="Top actions">
+        <div class="pill" aria-label="Account balance">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16v10H4z" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 12h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Balance:</span> <strong id="balanceValue" aria-label="Balance amount">$1,250.00</strong>
+        </div>
+        <button class="btn btn-muted" id="openAudit" type="button" aria-haspopup="dialog" aria-controls="auditModal" aria-label="Open audit trail">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 4h10v16H7z" stroke="currentColor" stroke-width="2"/>
+            <path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Audit trail
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" role="main">
+    <!-- LEFT: Primary -->
+    <section class="card" aria-label="Investment dashboard and offerings">
+      <div class="card-h">
+        <div class="h-title">
+          <h1>Performance & Offerings</h1>
+          <p>
+            Choose an investment mode, review risk and fees, then invest with full transparency.
+            No hidden charges and no dark patterns.
+          </p>
+        </div>
+
+        <div class="modes" aria-label="Investment mode toggle">
+          <button class="btn mode-btn" data-mode="traditional" type="button" aria-pressed="false" aria-label="Switch to Traditional investments">
+            🏢 Traditional
+          </button>
+          <button class="btn mode-btn" data-mode="shariah" type="button" aria-pressed="false" aria-label="Switch to Shariah-compliant investments">
+            🕌 Shariah-Compliant
+          </button>
+          <button class="btn mode-btn" data-mode="mixed" type="button" aria-pressed="true" aria-label="Switch to Mixed portfolio">
+            ⚖️ Mixed
+          </button>
+        </div>
+
+        <div class="badge info" id="modeBadge" aria-label="Current investment mode badge">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 10v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 7h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          Mode: <strong id="modeText">Mixed</strong>
+        </div>
+      </div>
+
+      <div class="card-b">
+        <!-- Accessibility: metrics have ARIA labels and meaningful text -->
+        <div class="metrics" role="region" aria-label="Investment metrics">
+          <div class="metric" role="group" aria-label="Portfolio value metric">
+            <h3>Portfolio value</h3>
+            <div class="big" aria-label="Portfolio value amount">$<span id="portfolioValue">1,250.00</span></div>
+            <div class="sub" aria-label="Portfolio performance change">
+              <span class="delta" id="quarterDelta">+2.3%</span>
+              <span class="muted">this quarter</span>
+            </div>
+          </div>
+
+          <div class="metric" role="group" aria-label="Estimated income metric">
+            <h3>Estimated income</h3>
+            <div class="big" aria-label="Estimated income amount">$<span id="estIncome">42.50</span></div>
+            <div class="sub" aria-label="Distribution schedule">Distributed monthly</div>
+          </div>
+
+          <div class="metric shariah-only" id="shariahMetric" role="group" aria-label="Shariah compliance score metric">
+            <h3>Compliance score</h3>
+            <div class="big" aria-label="Compliance score">100%</div>
+            <div class="sub" aria-label="Compliance audit standard">
+              Audited quarterly (AAOIFI-aligned)
+            </div>
+          </div>
+        </div>
+
+        <!-- Shariah info panel (integrated, not segregating) -->
+        <div class="card" style="margin-top:12px; box-shadow:none;" id="shariahPanel" aria-label="Shariah compliance information">
+          <div class="card-b" style="padding:14px;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div class="badge ok" id="certBadge" aria-label="Certification indicator">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2 19 6v8c0 5-7 8-7 8s-7-3-7-8V6l7-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Certification indicators available
+                </div>
+                <p class="muted" style="margin:10px 0 0;">
+                  When Shariah-Compliant mode is selected, non-compliant offerings are filtered out and investments are logged in a separate audit trail.
+                </p>
+              </div>
+
+              <!-- Tooltips for Islamic finance terms -->
+              <div class="tip" aria-label="Islamic finance term help">
+                <span class="muted" style="font-weight:800;">Terms:</span>
+
+                <span class="tooltip">
+                  <button class="tip-btn" type="button" data-tip="tipMurabaha" aria-expanded="false" aria-controls="tipMurabaha" aria-label="What is Murabaha?">?</button>
+                  <span class="tooltip-panel" id="tipMurabaha" role="tooltip" aria-hidden="true">
+                    <strong>Murabaha</strong>: a cost-plus sale structure. The asset is purchased then sold to the investor/vehicle at a disclosed markup—no interest.
+                  </span>
+                </span>
+
+                <span class="tooltip">
+                  <button class="tip-btn" type="button" data-tip="tipIjara" aria-expanded="false" aria-controls="tipIjara" aria-label="What is Ijara?">?</button>
+                  <span class="tooltip-panel" id="tipIjara" role="tooltip" aria-hidden="true">
+                    <strong>Ijara</strong>: a lease structure where returns come from rent/lease payments tied to an underlying asset.
+                  </span>
+                </span>
+
+                <span class="tooltip">
+                  <button class="tip-btn" type="button" data-tip="tipSukuk" aria-expanded="false" aria-controls="tipSukuk" aria-label="What is Sukuk?">?</button>
+                  <span class="tooltip-panel" id="tipSukuk" role="tooltip" aria-hidden="true">
+                    <strong>Sukuk</strong>: asset-backed certificates often compared to bonds, but structured around ownership/beneficial interest instead of interest.
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters" role="region" aria-label="Offerings filters">
+          <div class="field">
+            <label for="typeFilter">Offering type</label>
+            <select id="typeFilter" aria-label="Filter by offering type">
+              <option value="all">All offerings</option>
+              <option value="redevelopment">Redevelopment</option>
+              <option value="income">Income-generating</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="minInvestment">Minimum investment (USD)</label>
+            <input id="minInvestment" type="number" min="10" step="10" value="10"
+              aria-label="Set minimum investment amount. Minimum is 10 dollars."/>
+          </div>
+
+          <div class="badge warn" aria-label="Prominent risk disclosure badge">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3 1.8 20h20.4L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 17h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            Investing involves risk. Read disclosures.
+          </div>
+
+          <button class="btn btn-ghost" id="jumpDisclosures" type="button" aria-label="Jump to risk disclosures section">
+            View disclosures
+          </button>
+        </div>
+
+        <!-- Listings header -->
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <h2 style="font-size:1.1rem;">Available offerings</h2>
+          <span class="muted" id="resultsCount" aria-live="polite">Loading offerings…</span>
+        </div>
+
+        <!-- Lazy listing container -->
+        <div class="listings" id="listings" role="region" aria-label="Project listings">
+          <!-- Cards will be injected lazily -->
+        </div>
+
+        <!-- Sentinel for lazy loading -->
+        <div id="sentinel" style="height:1px;" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Transparency + Disclosures -->
+    <aside class="card" aria-label="Transparency center and disclosures">
+      <div class="card-h">
+        <div class="h-title">
+          <h2>Transparency Center</h2>
+          <p>Know fees, risks, and allocations before you commit. Preferences are cached locally on your device.</p>
+        </div>
+        <span class="badge ok" aria-label="No dark patterns badge">✓ No dark patterns</span>
+      </div>
+
+      <div class="card-b">
+        <div class="disclosure" id="disclosures" role="region" aria-label="Risk disclosures">
+          <details open>
+            <summary aria-label="Open fee structure disclosure">Fee structure</summary>
+            <div class="inner">
+              <div class="row" style="border-bottom:none;">
+                <span>Platform advisory fee</span>
+                <strong id="feeAdvisory">0.85%/yr</strong>
+              </div>
+              <div class="row" style="border-bottom:none;">
+                <span>Management fee</span>
+                <strong id="feeMgmt">0.15%/yr</strong>
+              </div>
+              <p style="margin:10px 0 0;">
+                Fees are shown as dollar amounts during checkout before you confirm any investment.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary aria-label="Open risk disclosure">Risk disclosure (prominent)</summary>
+            <div class="inner">
+              <p><strong>Important:</strong> Real estate investing can lose value. Returns are not guaranteed.</p>
+              <ul class="risk-list">
+                <li>Market risk: property values and rents can decline.</li>
+                <li>Liquidity risk: you may not be able to exit quickly.</li>
+                <li>Operational risk: vacancies, repairs, and management issues may impact returns.</li>
+                <li>Regulatory risk: laws and taxes may change.</li>
+                <li>Shariah compliance risk: structures can be reclassified by auditors; we log audit notes and changes.</li>
+              </ul>
+              <p class="muted" style="margin-top:10px;">
+                This demo is educational and not financial advice.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary aria-label="Open ethical implementation disclosure">Ethical implementation</summary>
+            <div class="inner">
+              <ul class="risk-list" style="margin-top:0;">
+                <li><strong>Clear distinctions</strong> between Traditional and Shariah-Compliant offerings.</li>
+                <li><strong>No pressure UI</strong>: no pre-checked boxes, no countdown timers, no confusing defaults.</li>
+                <li><strong>Fees + allocation</strong> are displayed before confirmation.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary aria-label="Open preference caching disclosure">Preference caching</summary>
+            <div class="inner">
+              <p>
+                We store only local preferences (mode, filters) on your device using <code>localStorage</code>.
+                No personal data is stored in this demo.
+              </p>
+              <button class="btn" id="clearPrefs" type="button" aria-label="Clear cached preferences">
+                Clear preferences
+              </button>
+            </div>
+          </details>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border); margin:14px 0;"/>
+
+        <div class="muted" aria-label="Minimum investment note">
+          <strong>Minimum investment:</strong> $10. During checkout you’ll see how every dollar is allocated.
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer role="contentinfo">
+    <p style="margin:0;">
+      © <span id="year"></span> EquiFund demo. Educational UI for ethical investing design.
+      <a href="#" id="focusModeInfo">Keyboard help</a>
+    </p>
+  </footer>
+
+  <!-- INVEST MODAL -->
+  <div class="backdrop" id="investModalBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Investment checkout dialog">
+    <div class="modal" role="document">
+      <div class="modal-h">
+        <div>
+          <h2 id="modalTitle">Invest</h2>
+          <p id="modalSubtitle">Review allocation, fees, and risks before confirming.</p>
+        </div>
+        <button class="btn" id="closeInvestModal" type="button" aria-label="Close investment dialog">
+          Close
+        </button>
+      </div>
+
+      <div class="modal-b">
+        <div class="grid2">
+          <div class="calc" aria-label="Investment input and allocation calculation">
+            <h3>Investment amount</h3>
+            <label for="investAmount" class="sr-only">Enter investment amount in dollars</label>
+            <input id="investAmount" type="number" min="10" step="10" value="10" aria-label="Investment amount in dollars"/>
+            <p class="muted" style="margin:10px 0 0;" id="allocNote">
+              Allocation shown below updates instantly. This is where transparency happens.
+            </p>
+          </div>
+
+          <div class="calc" aria-label="Selected offering details">
+            <h3>Offering details</h3>
+            <div class="row"><span>Offering</span><strong id="odName">—</strong></div>
+            <div class="row"><span>Location</span><strong id="odLoc">—</strong></div>
+            <div class="row"><span>Type</span><strong id="odType">—</strong></div>
+            <div class="row"><span>Ethics</span><strong id="odEthics">—</strong></div>
+          </div>
+        </div>
+
+        <div class="calc" aria-label="Transparent fee calculation">
+          <h3>Fee breakdown (shown before commitment)</h3>
+          <div class="row"><span>Gross investment</span><strong>$<span id="gross">10.00</span></strong></div>
+          <div class="row"><span>Annual advisory fee (est.)</span><strong class="neg">-$<span id="adFee">$0.09</span></strong></div>
+          <div class="row"><span>Annual management fee (est.)</span><strong class="neg">-$<span id="mgFee">$0.02</span></strong></div>
+          <div class="row"><span>Net amount working in asset (est.)</span><strong class="pos">$<span id="net">9.89</span></strong></div>
+          <p class="muted" style="margin:10px 0 0;">
+            These are simplified estimates for demo purposes. Final terms should be disclosed in a real product.
+          </p>
+        </div>
+
+        <div class="calc" aria-label="Risk acknowledgement">
+          <h3>Risk acknowledgement</h3>
+          <label style="display:flex; gap:10px; align-items:flex-start;">
+            <input id="riskAck" type="checkbox" aria-label="Acknowledge you have read the risk disclosure"/>
+            <span>
+              I understand that investing can lose value and returns are not guaranteed.
+              <span class="muted">(Required to continue)</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" id="cancelInvest" type="button" aria-label="Cancel investment">Cancel</button>
+        <button class="btn btn-primary" id="confirmInvest" type="button" aria-label="Confirm investment" disabled>
+          Confirm investment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIT MODAL -->
+  <div class="backdrop" id="auditModalBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Audit trail dialog">
+    <div class="modal" role="document">
+      <div class="modal-h">
+        <div>
+          <h2 id="auditTitle">Audit Trail</h2>
+          <p class="muted" style="margin:4px 0 0;">
+            Separate logs are maintained for Shariah-compliant investments (as required by the guidelines).
+          </p>
+        </div>
+        <button class="btn" id="closeAuditModal" type="button" aria-label="Close audit trail dialog">Close</button>
+      </div>
+
+      <div class="modal-b">
+        <div class="grid2">
+          <div class="calc" aria-label="Traditional audit trail">
+            <h3>Traditional / Mixed log</h3>
+            <div id="auditTraditional" class="muted" aria-live="polite" style="display:flex; flex-direction:column; gap:8px;">
+              <!-- log items -->
+            </div>
+          </div>
+          <div class="calc" aria-label="Shariah audit trail">
+            <h3>Shariah-compliant log</h3>
+            <div id="auditShariah" class="muted" aria-live="polite" style="display:flex; flex-direction:column; gap:8px;">
+              <!-- log items -->
+            </div>
+          </div>
+        </div>
+
+        <div class="calc" aria-label="Audit controls">
+          <h3>Controls</h3>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="exportAudit" type="button" aria-label="Export audit as JSON">
+              Export JSON
+            </button>
+            <button class="btn" id="clearAudit" type="button" aria-label="Clear audit trail">
+              Clear audit trail
+            </button>
+          </div>
+          <p class="muted" style="margin:10px 0 0;">
+            Export creates a local download (no network).
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" id="closeAuditFooter" type="button" aria-label="Close audit trail">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /************************************************************
+     * Minimal external dependencies: NONE.
+     * Performance: lazy listing with IntersectionObserver; image
+     * placeholders; local preference caching; reduced DOM work.
+     ************************************************************/
+
+    // ---------- Data (you can replace these with real API data later) ----------
+    const PROJECTS = [
+      {
+        id: "p1",
+        ethical: "traditional",
+        type: "redevelopment",
+        label: "Core Plus",
+        name: "Mixed-Use Development",
+        location: "Austin, TX",
+        returnText: "8.5% IRR",
+        min: 100,
+        term: "5 years",
+        funded: 75,
+        imageAlt: "Financial visualization of a modern mixed-use building representing a redevelopment opportunity",
+        // In a real app, use compressed images (webp/avif). Here we use embedded SVG placeholders (no network).
+        img: svgPlaceholder("Austin mixed-use building illustration", "blue")
+      },
+      {
+        id: "p2",
+        ethical: "shariah",
+        type: "income",
+        label: "Shariah",
+        name: "Healthcare Facility",
+        location: "Chicago, IL",
+        returnText: "7.2% Yield",
+        min: 50,
+        term: "Murabaha",
+        funded: 60,
+        complianceNotes: ["Asset-backed lease", "No debt"],
+        imageAlt: "Financial visualization of a healthcare facility representing an income-generating Shariah-compliant offering",
+        img: svgPlaceholder("Chicago healthcare facility illustration", "green")
+      },
+      {
+        id: "p3",
+        ethical: "shariah",
+        type: "redevelopment",
+        label: "Shariah",
+        name: "Logistics Hub",
+        location: "Dubai, UAE",
+        returnText: "9.1% Yield",
+        min: 250,
+        term: "Ijara",
+        funded: 30,
+        complianceNotes: ["Sukuk structure", "Ethical tenant screening"],
+        imageAlt: "Financial visualization of a logistics center representing a Shariah-compliant redevelopment project",
+        img: svgPlaceholder("Dubai logistics hub illustration", "green")
+      },
+      {
+        id: "p4",
+        ethical: "traditional",
+        type: "income",
+        label: "Value Add",
+        name: "Urban Apartments",
+        location: "Brooklyn, NY",
+        returnText: "11% IRR",
+        min: 500,
+        term: "7 years",
+        funded: 88,
+        imageAlt: "Financial visualization of urban apartment buildings representing an income-generating traditional offering",
+        img: svgPlaceholder("Brooklyn apartments illustration", "blue")
+      },
+      // Add more to test lazy loading
+      ...Array.from({length: 10}).map((_, i) => {
+        const ix = i + 5;
+        const sh = i % 3 === 0;
+        return {
+          id: "p" + ix,
+          ethical: sh ? "shariah" : "traditional",
+          type: i % 2 === 0 ? "income" : "redevelopment",
+          label: sh ? "Shariah" : (i % 2 === 0 ? "Income" : "Redevelopment"),
+          name: sh ? `Community Asset ${ix}` : `Growth Asset ${ix}`,
+          location: sh ? "Atlanta, GA" : "Phoenix, AZ",
+          returnText: sh ? `${(6.8 + (i%4)*.6).toFixed(1)}% Yield` : `${(7.9 + (i%4)*1.1).toFixed(1)}% IRR`,
+          min: sh ? 10 : 25,
+          term: sh ? (i % 2 === 0 ? "Murabaha" : "Ijara") : `${4 + (i%4)} years`,
+          funded: 20 + (i*6 % 80),
+          complianceNotes: sh ? ["Asset-backed", "No interest"] : null,
+          imageAlt: "Abstract financial visualization representing a diversified real estate investment offering",
+          img: svgPlaceholder("Abstract asset illustration", sh ? "green" : "blue")
+        }
+      })
+    ];
+
+    // ---------- Elements ----------
+    const yearEl = document.getElementById('year');
+    const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+    const modeText = document.getElementById('modeText');
+    const modeBadge = document.getElementById('modeBadge');
+
+    const typeFilter = document.getElementById('typeFilter');
+    const minInvestment = document.getElementById('minInvestment');
+
+    const listings = document.getElementById('listings');
+    const sentinel = document.getElementById('sentinel');
+    const resultsCount = document.getElementById('resultsCount');
+
+    const shariahMetric = document.getElementById('shariahMetric');
+    const shariahPanel = document.getElementById('shariahPanel');
+
+    const jumpDisclosures = document.getElementById('jumpDisclosures');
+    const disclosures = document.getElementById('disclosures');
+    const clearPrefs = document.getElementById('clearPrefs');
+
+    // Modal elements
+    const investBackdrop = document.getElementById('investModalBackdrop');
+    const closeInvestModal = document.getElementById('closeInvestModal');
+    const cancelInvest = document.getElementById('cancelInvest');
+    const confirmInvest = document.getElementById('confirmInvest');
+    const investAmount = document.getElementById('investAmount');
+    const riskAck = document.getElementById('riskAck');
+
+    const modalTitle = document.getElementById('modalTitle');
+    const odName = document.getElementById('odName');
+    const odLoc = document.getElementById('odLoc');
+    const odType = document.getElementById('odType');
+    const odEthics = document.getElementById('odEthics');
+
+    const grossEl = document.getElementById('gross');
+    const adFeeEl = document.getElementById('adFee');
+    const mgFeeEl = document.getElementById('mgFee');
+    const netEl = document.getElementById('net');
+
+    // Audit elements
+    const openAudit = document.getElementById('openAudit');
+    const auditBackdrop = document.getElementById('auditModalBackdrop');
+    const closeAuditModal = document.getElementById('closeAuditModal');
+    const closeAuditFooter = document.getElementById('closeAuditFooter');
+    const auditTraditional = document.getElementById('auditTraditional');
+    const auditShariah = document.getElementById('auditShariah');
+    const exportAudit = document.getElementById('exportAudit');
+    const clearAudit = document.getElementById('clearAudit');
+
+    // Tooltip buttons
+    const tipButtons = Array.from(document.querySelectorAll('.tip-btn'));
+
+    // ---------- State + Caching ----------
+    const PREF_KEY = "equifund_prefs_v1";
+    const AUDIT_KEY = "equifund_audit_v1";
+
+    let state = {
+      mode: "mixed",
+      type: "all",
+      min: 10
+    };
+
+    let audit = {
+      traditional: [],
+      shariah: []
+    };
+
+    let filtered = [];
+    let renderIndex = 0;
+    const PAGE_SIZE = 4; // small chunk for lazy loading
+    let activeProject = null;
+
+    // ---------- Init ----------
+    yearEl.textContent = new Date().getFullYear();
+    loadPrefs();
+    loadAudit();
+    applyModeUI();
+    applyFilters(true);
+    initLazyLoader();
+    initEvents();
+    refreshAuditUI();
+
+    // ---------- Helpers ----------
+    function money(n){
+      return (Math.round(n * 100) / 100).toFixed(2);
+    }
+
+    function svgPlaceholder(label, theme){
+      const isGreen = theme === "green";
+      const a = isGreen ? "46,139,87" : "42,92,138";
+      const b = "74,155,156";
+      const text = escapeHtml(label);
+      // Minimal inline SVG string to avoid external images.
+      return `data:image/svg+xml;charset=UTF-8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="${text}">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="rgba(${a},0.22)"/>
+              <stop offset="1" stop-color="rgba(${b},0.24)"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="520" fill="url(#g)"/>
+          <g opacity="0.9">
+            <rect x="90" y="110" width="240" height="320" rx="20" fill="rgba(${a},0.18)"/>
+            <rect x="360" y="150" width="310" height="280" rx="20" fill="rgba(${b},0.18)"/>
+            <rect x="700" y="90" width="410" height="340" rx="20" fill="rgba(${a},0.14)"/>
+            <path d="M140 390 L260 250 L450 310 L610 190 L820 260 L1020 160" fill="none" stroke="rgba(${a},0.55)" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="260" cy="250" r="10" fill="rgba(${a},0.75)"/>
+            <circle cx="610" cy="190" r="10" fill="rgba(${a},0.75)"/>
+            <circle cx="1020" cy="160" r="10" fill="rgba(${a},0.75)"/>
+          </g>
+          <text x="90" y="70" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial" font-size="34" fill="rgba(17,24,39,0.9)">
+            ${text}
+          </text>
+          <text x="90" y="460" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial" font-size="22" fill="rgba(17,24,39,0.75)">
+            Visual placeholder (compressed SVG). Replace with optimized WebP/AVIF in production.
+          </text>
+        </svg>
+      `);
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function savePrefs(){
+      try{
+        localStorage.setItem(PREF_KEY, JSON.stringify(state));
+      }catch(e){ /* ignore */ }
+    }
+    function loadPrefs(){
+      try{
+        const raw = localStorage.getItem(PREF_KEY);
+        if(!raw) return;
+        const obj = JSON.parse(raw);
+        if(obj && typeof obj === "object"){
+          state = {
+            mode: obj.mode || "mixed",
+            type: obj.type || "all",
+            min: Number(obj.min || 10)
+          };
+          // reflect in UI
+          typeFilter.value = state.type;
+          minInvestment.value = String(Math.max(10, state.min));
+        }
+      }catch(e){ /* ignore */ }
+    }
+
+    function saveAudit(){
+      try{
+        localStorage.setItem(AUDIT_KEY, JSON.stringify(audit));
+      }catch(e){ /* ignore */ }
+    }
+    function loadAudit(){
+      try{
+        const raw = localStorage.getItem(AUDIT_KEY);
+        if(!raw) return;
+        const obj = JSON.parse(raw);
+        if(obj && typeof obj === "object"){
+          audit.traditional = Array.isArray(obj.traditional) ? obj.traditional : [];
+          audit.shariah = Array.isArray(obj.shariah) ? obj.shariah : [];
+        }
+      }catch(e){ /* ignore */ }
+    }
+
+    // ---------- Mode & Filters ----------
+    function setMode(newMode){
+      state.mode = newMode;
+      savePrefs();
+      applyModeUI();
+      applyFilters(true);
+    }
+
+    function applyModeUI(){
+      modeButtons.forEach(btn => {
+        const pressed = btn.dataset.mode === state.mode;
+        btn.setAttribute('aria-pressed', pressed ? "true" : "false");
+      });
+
+      const label = state.mode === "traditional" ? "Traditional"
+                  : state.mode === "shariah" ? "Shariah-Compliant"
+                  : "Mixed";
+      modeText.textContent = label;
+
+      // Visual label badge color hint (still accessible)
+      modeBadge.classList.remove("ok","info");
+      if(state.mode === "shariah"){
+        modeBadge.classList.add("ok");
+      } else {
+        modeBadge.classList.add("info");
+      }
+
+      // Shariah metric: show for shariah OR mixed, hide for traditional
+      const showShariahUI = (state.mode === "shariah" || state.mode === "mixed");
+      shariahMetric.style.display = showShariahUI ? "" : "none";
+      shariahPanel.style.display = showShariahUI ? "" : "none";
+    }
+
+    function applyFilters(reset){
+      const type = typeFilter.value;
+      const min = Math.max(10, Number(minInvestment.value || 10));
+      state.type = type;
+      state.min = min;
+      savePrefs();
+
+      filtered = PROJECTS.filter(p => {
+        // ethical filter
+        const ethicsMatch =
+          state.mode === "mixed" ? true :
+          state.mode === "shariah" ? p.ethical === "shariah" :
+          p.ethical === "traditional";
+
+        // type filter
+        const typeMatch = (type === "all") ? true : p.type === type;
+
+        // min investment filter (user-defined)
+        const minMatch = p.min >= min ? true : false; // show only offerings meeting user's min threshold
+
+        return ethicsMatch && typeMatch && minMatch;
+      });
+
+      // Reset listing rendering for lazy load
+      if(reset){
+        listings.innerHTML = "";
+        renderIndex = 0;
+      }
+
+      resultsCount.textContent = `${filtered.length} offering(s) match your filters`;
+
+      // Render initial chunk
+      renderNextChunk();
+    }
+
+    // ---------- Lazy rendering ----------
+    let io;
+    function initLazyLoader(){
+      if(io) io.disconnect();
+      io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            renderNextChunk();
+          }
+        });
+      }, { root: null, threshold: 0.1 });
+      io.observe(sentinel);
+    }
+
+    function renderNextChunk(){
+      if(renderIndex >= filtered.length) return;
+
+      const slice = filtered.slice(renderIndex, renderIndex + PAGE_SIZE);
+      slice.forEach(p => listings.appendChild(projectCard(p)));
+      renderIndex += slice.length;
+
+      // If filled all, stop observing
+      if(renderIndex >= filtered.length && io){
+        io.disconnect();
+      }
+    }
+
+    // ---------- Card creation (accessible + no dark patterns) ----------
+    function projectCard(p){
+      const article = document.createElement('article');
+      article.className = "project";
+      article.dataset.ethical = p.ethical;
+      article.dataset.type = p.type;
+
+      // Tag
+      const tagClass = (p.ethical === "shariah") ? "p-tag shariah" : "p-tag";
+      const tagText = (p.ethical === "shariah") ? "Shariah-Compliant" : p.label;
+
+      // Ethic label text for clarity
+      const ethicsText = p.ethical === "shariah" ? "Shariah-Compliant" : "Traditional";
+
+      article.innerHTML = `
+        <a class="p-media" href="#"
+           aria-label="Open investment checkout for ${escapeHtml(p.name)}"
+           data-action="invest-link">
+          <img loading="lazy" decoding="async"
+               src="${p.img}"
+               alt="${escapeHtml(p.imageAlt)}">
+          <span class="${tagClass}">
+            ${escapeHtml(tagText)}
+          </span>
+        </a>
+
+        <div class="p-body">
+          <div>
+            <h3>${escapeHtml(p.name)}</h3>
+            <div class="loc">${escapeHtml(p.location)}</div>
+          </div>
+
+          <div class="p-grid" aria-label="Offering summary metrics">
+            <div class="p-k" aria-label="Return metric">
+              <span>${p.ethical === "shariah" ? "Profit" : "Return"}</span>
+              <strong class="${p.ethical === "shariah" ? "green" : "coral"}">${escapeHtml(p.returnText)}</strong>
+            </div>
+            <div class="p-k" aria-label="Minimum investment metric">
+              <span>Min</span>
+              <strong>$${escapeHtml(String(p.min))}</strong>
+            </div>
+            <div class="p-k" aria-label="Term or structure metric">
+              <span>${p.ethical === "shariah" ? "Structure" : "Term"}</span>
+              <strong>${escapeHtml(p.term)}</strong>
+            </div>
+          </div>
+
+          ${p.ethical === "shariah" && p.complianceNotes ? `
+            <div class="p-note" role="note" aria-label="Shariah compliance notes">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2 19 6v8c0 5-7 8-7 8s-7-3-7-8V6l7-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <small>
+                <strong>Compliance signals:</strong>
+                ${escapeHtml(p.complianceNotes.join(" • "))}
+              </small>
+            </div>
+          ` : `
+            <div class="p-note" role="note" aria-label="Ethical clarity note" style="border-color: rgba(42,92,138,.20); background: rgba(42,92,138,.08); color:#0F2D44;">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 10v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 7h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <small>
+                <strong>Investment type:</strong> ${escapeHtml(ethicsText)} • Transparent fees shown in checkout.
+              </small>
+            </div>
+          `}
+
+          <div class="progress-row">
+            <div class="progress-meta" aria-label="Funding progress">
+              <span>Funded</span>
+              <span><strong>${escapeHtml(String(p.funded))}%</strong></span>
+            </div>
+            <progress value="${escapeHtml(String(p.funded))}" max="100" aria-label="${escapeHtml(String(p.funded))} percent funded"></progress>
+
+            <button class="btn ${p.ethical === "shariah" ? "btn-shariah" : "btn-primary"}"
+                    type="button"
+                    data-action="invest"
+                    aria-label="Invest in ${escapeHtml(p.name)}">
+              ${p.ethical === "shariah" ? "Invest ethically" : "Invest now"}
+            </button>
+
+            <div class="muted" style="font-size:.88rem;" aria-label="Prominent risk reminder">
+              Risk reminder: returns are not guaranteed.
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Keyboard + click handlers (no dark patterns)
+      article.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if(!target) return;
+
+        e.preventDefault();
+        const action = target.getAttribute('data-action');
+        if(action === "invest" || action === "invest-link"){
+          openInvest(p);
+        }
+      });
+
+      return article;
+    }
+
+    // ---------- Invest modal logic (transparent fees before commitment) ----------
+    function openInvest(project){
+      activeProject = project;
+
+      modalTitle.textContent = `Invest in: ${project.name}`;
+      odName.textContent = project.name;
+      odLoc.textContent = project.location;
+      odType.textContent = project.type === "income" ? "Income-generating" : "Redevelopment";
+      odEthics.textContent = project.ethical === "shariah" ? "Shariah-Compliant" : "Traditional";
+
+      // Default amount: at least project.min and at least user's min input
+      const userMin = Math.max(10, Number(minInvestment.value || 10));
+      const base = Math.max(project.min, userMin);
+      investAmount.value = String(base);
+
+      riskAck.checked = false;
+      confirmInvest.disabled = true;
+
+      updateFeeCalc();
+
+      showDialog(investBackdrop, closeInvestModal);
+    }
+
+    // fee model (simple demo):
+    // advisory 0.85% per year; mgmt 0.15% per year
+    const ADVISORY_RATE = 0.0085;
+    const MGMT_RATE = 0.0015;
+
+    function updateFeeCalc(){
+      const amt = Math.max(10, Number(investAmount.value || 10));
+      investAmount.value = String(Math.round(amt / 10) * 10); // avoid confusing inputs; still user-controlled
+      const gross = Number(investAmount.value);
+
+      const ad = gross * ADVISORY_RATE;
+      const mg = gross * MGMT_RATE;
+      const net = Math.max(0, gross - ad - mg);
+
+      grossEl.textContent = money(gross);
+      adFeeEl.textContent = money(ad);
+      mgFeeEl.textContent = money(mg);
+      netEl.textContent = money(net);
+
+      // Enable confirm only with risk acknowledgment and meets min for the project
+      const meetsMin = activeProject ? gross >= activeProject.min : false;
+      confirmInvest.disabled = !(riskAck.checked && meetsMin);
+    }
+
+    function confirmInvestment(){
+      if(!activeProject) return;
+
+      const amt = Number(investAmount.value);
+      if(amt < activeProject.min) return; // guard
+
+      const entry = {
+        at: new Date().toISOString(),
+        modeAtTime: state.mode,
+        projectId: activeProject.id,
+        projectName: activeProject.name,
+        ethics: activeProject.ethical,
+        amount: amt,
+        estFees: {
+          advisory: Number(adFeeEl.textContent),
+          management: Number(mgFeeEl.textContent),
+          net: Number(netEl.textContent)
+        },
+        // separate audit trail for compliant investments
+        shariahNotes: activeProject.ethical === "shariah"
+          ? ["AAOIFI-aligned review indicated", "Asset-backed structure required"]
+          : []
+      };
+
+      if(activeProject.ethical === "shariah"){
+        audit.shariah.unshift(entry);
+      } else {
+        audit.traditional.unshift(entry);
+      }
+      saveAudit();
+      refreshAuditUI();
+
+      hideDialog(investBackdrop);
+      // Provide non-intrusive confirmation (no dark patterns)
+      toast(`Recorded: $${money(amt)} invested in "${activeProject.name}". View in Audit trail.`);
+    }
+
+    // ---------- Audit modal ----------
+    function refreshAuditUI(){
+      auditTraditional.innerHTML = audit.traditional.length
+        ? audit.traditional.slice(0, 8).map(renderAuditItem).join("")
+        : `<div>No entries yet.</div>`;
+
+      auditShariah.innerHTML = audit.shariah.length
+        ? audit.shariah.slice(0, 8).map(renderAuditItem).join("")
+        : `<div>No entries yet.</div>`;
+    }
+
+    function renderAuditItem(item){
+      const time = new Date(item.at).toLocaleString();
+      const fee = (Number(item.estFees?.advisory || 0) + Number(item.estFees?.management || 0));
+      const badge = item.ethics === "shariah"
+        ? `<span class="badge ok" aria-label="Shariah entry badge">Shariah</span>`
+        : `<span class="badge info" aria-label="Traditional entry badge">Traditional</span>`;
+      return `
+        <div style="border:1px solid rgba(27,34,48,.14); border-radius:12px; padding:10px; background:#fff;">
+          <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center;">
+            <strong>${escapeHtml(item.projectName)}</strong>
+            ${badge}
+          </div>
+          <div style="margin-top:6px; color:rgba(27,34,48,.78); font-size:.9rem;">
+            ${escapeHtml(time)} • Amount: <strong>$${money(item.amount)}</strong> • Est. fees: $${money(fee)}
+          </div>
+          ${item.ethics === "shariah" && item.shariahNotes?.length ? `
+            <div style="margin-top:6px; font-size:.88rem; color:rgba(15,62,37,.92);">
+              <strong>Audit notes:</strong> ${escapeHtml(item.shariahNotes.join(" • "))}
+            </div>
+          ` : ``}
+        </div>
+      `;
+    }
+
+    function exportAuditJson(){
+      const blob = new Blob([JSON.stringify(audit, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = "equifund-audit.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast("Audit exported as JSON.");
+    }
+
+    function clearAuditTrail(){
+      audit = { traditional: [], shariah: [] };
+      saveAudit();
+      refreshAuditUI();
+      toast("Audit trail cleared.");
+    }
+
+    // ---------- Dialog helpers + focus trap ----------
+    let lastFocus = null;
+
+    function showDialog(backdropEl, focusEl){
+      lastFocus = document.activeElement;
+      backdropEl.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = "hidden";
+
+      // focus first meaningful element
+      setTimeout(() => {
+        (focusEl || backdropEl.querySelector('button, input, select, a, summary'))?.focus();
+      }, 0);
+    }
+
+    function hideDialog(backdropEl){
+      backdropEl.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = "";
+      if(lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    }
+
+    function trapFocus(backdropEl, e){
+      if(backdropEl.getAttribute('aria-hidden') === 'true') return;
+      if(e.key !== "Tab") return;
+
+      const focusables = Array.from(backdropEl.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+        .filter(el => !el.disabled && el.offsetParent !== null);
+
+      if(!focusables.length) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if(e.shiftKey && document.activeElement === first){
+        e.preventDefault();
+        last.focus();
+      } else if(!e.shiftKey && document.activeElement === last){
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    // ---------- Toast (non-intrusive) ----------
+    let toastTimer = null;
+    function toast(msg){
+      let el = document.getElementById("toast");
+      if(!el){
+        el = document.createElement("div");
+        el.id = "toast";
+        el.setAttribute("role", "status");
+        el.setAttribute("aria-live", "polite");
+        el.style.position = "fixed";
+        el.style.left = "50%";
+        el.style.bottom = "18px";
+        el.style.transform = "translateX(-50%)";
+        el.style.background = "#111827";
+        el.style.color = "#fff";
+        el.style.padding = "10px 12px";
+        el.style.borderRadius = "12px";
+        el.style.boxShadow = "0 12px 30px rgba(17,24,39,.25)";
+        el.style.zIndex = "500";
+        el.style.maxWidth = "min(560px, calc(100% - 24px))";
+        el.style.fontSize = ".95rem";
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.remove();
+      }, 3200);
+    }
+
+    // ---------- Events ----------
+    function initEvents(){
+      // Mode buttons
+      modeButtons.forEach(btn => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+        btn.addEventListener('keydown', (e) => {
+          // arrow nav between mode buttons
+          if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          e.preventDefault();
+          const idx = modeButtons.indexOf(btn);
+          const next = (e.key === "ArrowRight") ? idx + 1 : idx - 1;
+          const target = modeButtons[(next + modeButtons.length) % modeButtons.length];
+          target.focus();
+        });
+      });
+
+      typeFilter.addEventListener('change', () => applyFilters(true));
+      minInvestment.addEventListener('change', () => applyFilters(true));
+
+      jumpDisclosures.addEventListener('click', () => {
+        disclosures.scrollIntoView({behavior: "smooth", block: "start"});
+        // focus first disclosure summary for keyboard users
+        const firstSummary = disclosures.querySelector('summary');
+        firstSummary?.focus();
+      });
+
+      clearPrefs.addEventListener('click', () => {
+        try{ localStorage.removeItem(PREF_KEY); }catch(e){}
+        state = { mode:"mixed", type:"all", min:10 };
+        typeFilter.value = "all";
+        minInvestment.value = "10";
+        applyModeUI();
+        applyFilters(true);
+        toast("Preferences cleared.");
+      });
+
+      // Tooltip toggles: click + keyboard; close on Escape/outside
+      tipButtons.forEach(btn => {
+        btn.addEventListener('click', () => toggleTooltip(btn));
+        btn.addEventListener('keydown', (e) => {
+          if(e.key === "Escape"){ closeAllTooltips(); btn.focus(); }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        // close tooltips if click outside
+        const isTip = e.target.closest('.tooltip');
+        if(!isTip) closeAllTooltips();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if(e.key === "Escape"){
+          // close any open dialogs
+          if(investBackdrop.getAttribute('aria-hidden') === 'false') hideDialog(investBackdrop);
+          if(auditBackdrop.getAttribute('aria-hidden') === 'false') hideDialog(auditBackdrop);
+          closeAllTooltips();
+        }
+        trapFocus(investBackdrop, e);
+        trapFocus(auditBackdrop, e);
+      });
+
+      // Invest modal events
+      closeInvestModal.addEventListener('click', () => hideDialog(investBackdrop));
+      cancelInvest.addEventListener('click', () => hideDialog(investBackdrop));
+      investBackdrop.addEventListener('click', (e) => {
+        if(e.target === investBackdrop) hideDialog(investBackdrop); // click outside closes (not required, but friendly)
+      });
+
+      investAmount.addEventListener('input', updateFeeCalc);
+      riskAck.addEventListener('change', updateFeeCalc);
+
+      confirmInvest.addEventListener('click', confirmInvestment);
+
+      // Audit modal events
+      openAudit.addEventListener('click', () => showDialog(auditBackdrop, closeAuditModal));
+      closeAuditModal.addEventListener('click', () => hideDialog(auditBackdrop));
+      closeAuditFooter.addEventListener('click', () => hideDialog(auditBackdrop));
+      auditBackdrop.addEventListener('click', (e) => {
+        if(e.target === auditBackdrop) hideDialog(auditBackdrop);
+      });
+
+      exportAudit.addEventListener('click', exportAuditJson);
+      clearAudit.addEventListener('click', clearAuditTrail);
+
+      // Keyboard help link (simple)
+      document.getElementById('focusModeInfo').addEventListener('click', (e) => {
+        e.preventDefault();
+        toast("Keyboard tips: Tab to navigate • Enter/Space to activate • Arrow keys switch modes • Esc closes dialogs.");
+      });
+    }
+
+    function toggleTooltip(btn){
+      const id = btn.getAttribute('data-tip');
+      const panel = document.getElementById(id);
+      const expanded = btn.getAttribute('aria-expanded') === "true";
+
+      closeAllTooltips();
+
+      if(!expanded){
+        btn.setAttribute('aria-expanded', 'true');
+        panel.setAttribute('aria-hidden', 'false');
+        // keep focus on button for keyboard users
+      }
+    }
+
+    function closeAllTooltips(){
+      tipButtons.forEach(btn => {
+        const id = btn.getAttribute('data-tip');
+        const panel = document.getElementById(id);
+        btn.setAttribute('aria-expanded', 'false');
+        panel.setAttribute('aria-hidden', 'true');
+      });
+    }
+  </script>
+</body>
+</html>
